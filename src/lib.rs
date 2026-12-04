@@ -1,10 +1,12 @@
+#![deny(missing_docs)]
+
 //! Moment.js-style date handling over the proleptic Gregorian calendar:
 //! construction from unix milliseconds, add/subtract of days, months and
 //! years, diff, token formatting, unix conversions and start/end of
 //! units. Zero dependencies.
 //!
-//! ```rust,ignore
-//! use moment_guru::{add_months, days_from_civil, Moment};
+//! ```rust
+//! use moment_guru::{days_from_civil, Moment};
 //!
 //! let moment = Moment::from_unix_ms(0).utc();
 //! assert_eq!(moment.format("YYYY-MM-DD"), "1970-01-01");
@@ -44,10 +46,12 @@ pub fn civil_from_days(days: i64) -> (i64, i64, i64) {
     (year + if month <= 2 { 1 } else { 0 }, month, day)
 }
 
+/// Whether `year` is a Gregorian leap year.
 pub fn is_leap(year: i64) -> bool {
     (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
 }
 
+/// Number of days in `month` (1-12) of `year`.
 pub fn days_in_month(year: i64, month: i64) -> i64 {
     match month {
         1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
