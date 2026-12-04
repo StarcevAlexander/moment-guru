@@ -10,7 +10,6 @@
 //! assert_eq!(moment.format("YYYY-MM-DD"), "1970-01-01");
 //! ```
 
-use std::cmp::Ordering;
 use std::fmt;
 
 /// A UTC moment backed by unix milliseconds.
